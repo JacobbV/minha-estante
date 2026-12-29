@@ -9,11 +9,11 @@
 <body>
 <main>
 <header>
-  <div id="avatar" aria-hidden="true">J</div>
-  <div><h1>ramesonjaco</h1><p id="total"></p></div>
+  <a id="abrirPerfil" href="#perfil" aria-label="Abrir perfil"><span id="avatar"></span><span><h1 id="nome"></h1><span id="total"></span></span></a>
   <button id="entrar" type="button" hidden>Entrar com Google</button>
 </header>
 <div id="numeros"></div>
+<div id="listas">
 <nav id="tipos"><button type="button" data-t="filme">Filmes</button><button type="button" data-t="serie">Séries</button></nav>
 <nav id="abas"></nav>
 <input id="busca" type="search" name="titulo" autocomplete="off" placeholder="Buscar título" aria-label="Buscar título">
@@ -21,6 +21,23 @@
 <div id="grade"></div>
 <p><button id="mais" type="button" hidden>Mostrar mais</button></p>
 
+</div>
+
+<section id="perfil" hidden>
+  <a class="voltar" href="#">← Voltar para as listas</a>
+  <p id="bio"></p>
+  <p id="local"></p>
+  <button id="editar" type="button">Editar perfil</button>
+  <form id="formPerfil" hidden>
+    <label for="campoFoto">Foto</label><input id="campoFoto" type="file" accept="image/*">
+    <button id="tirarFoto" type="button">Remover foto</button>
+    <label for="campoNome">Nome</label><input id="campoNome" name="apelido" maxlength="40" autocomplete="off">
+    <label for="campoBio">Descrição</label><textarea id="campoBio" maxlength="240" rows="3"></textarea>
+    <label for="campoLocal">Cidade</label><input id="campoLocal" name="cidade-perfil" maxlength="60" autocomplete="off">
+    <div class="linha"><button type="submit">Salvar perfil</button><button id="cancelar" type="button">Cancelar</button></div>
+  </form>
+  <h2>Favoritos</h2>
+  <div id="favoritos"></div>
 <details id="ajustes">
   <summary>Ajustes</summary>
   <label for="chave">Chave da API do TMDB (fica só neste navegador)</label>
@@ -29,6 +46,8 @@
   <input id="importar" type="file" accept=".json,application/json">
   <button id="exportar" type="button">Exportar marcações</button>
 </details>
+
+</section>
 
 <footer>
   <details>

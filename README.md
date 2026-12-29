@@ -7,6 +7,8 @@ Filmes e séries que já vi, estou vendo e quero ver, com capas do TMDB.
 1. Abra o site, vá em **Ajustes** e cole sua chave da API do TMDB.
 2. Em **Importar marcações**, escolha o arquivo `minhas-marcacoes.json`.
 
+Toque na foto para abrir o perfil: foto, nome, descrição, cidade, quatro favoritos e os Ajustes.
+
 ## Publicar
 
 GitHub: Settings > Pages > Deploy from a branch > `main` / `(root)`.

@@ -4,7 +4,19 @@ const CHAVE = "estante.marcas";
 const V = "https://www.gstatic.com/firebasejs/10.12.0/";
 const ler = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch { return {}; } };
 export const marcas = ler();
+const CHAVE_PERFIL = "estante.perfil";
+export const perfil = (() => { try { return JSON.parse(localStorage.getItem(CHAVE_PERFIL)) || {}; } catch { return {}; } })();
 let nuvem = null;
+const trocarPerfil = novo => {
+  for (const k of Object.keys(perfil)) delete perfil[k];
+  Object.assign(perfil, novo);
+  localStorage.setItem(CHAVE_PERFIL, JSON.stringify(perfil));
+};
+const refPerfil = (fs, db, uid) => fs.doc(db, "users", uid, "perfil", "dados");
+export async function salvarPerfil(novo) {
+  trocarPerfil(novo);
+  if (nuvem) await nuvem.fs.setDoc(refPerfil(nuvem.fs, nuvem.db, nuvem.uid), perfil);
+}
 const local = () => localStorage.setItem(CHAVE, JSON.stringify(marcas));
 
 export async function salvar(id, dado) {
@@ -29,7 +41,7 @@ export async function iniciarNuvem(botao, avisar, redesenhar) {
     if (!u) {
       if (localStorage.getItem("estante.dono")) {
         for (const k of Object.keys(marcas)) delete marcas[k];
-        local(); localStorage.removeItem("estante.dono"); redesenhar();
+        trocarPerfil({}); local(); localStorage.removeItem("estante.dono"); redesenhar();
       }
       return;
     }
@@ -42,6 +54,10 @@ export async function iniciarNuvem(botao, avisar, redesenhar) {
       for (const k of soAqui) await fs.setDoc(fs.doc(db, "users", u.uid, "marcas", k), marcas[k]);
       if (dono) for (const k of Object.keys(marcas)) delete marcas[k];
       Object.assign(marcas, remotas);
+      const remoto = await fs.getDoc(refPerfil(fs, db, u.uid));
+      if (remoto.exists()) trocarPerfil(remoto.data());
+      else if (dono) trocarPerfil({});
+      else if (Object.keys(perfil).length) await fs.setDoc(refPerfil(fs, db, u.uid), perfil);
       localStorage.setItem("estante.dono", u.uid);
       nuvem = { fs, db, uid: u.uid };
       local(); redesenhar(); avisar("");
