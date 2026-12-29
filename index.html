@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minha Estante</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+<header>
+  <div id="avatar" aria-hidden="true">J</div>
+  <div><h1>ramesonjaco</h1><p id="total"></p></div>
+  <button id="entrar" type="button" hidden>Entrar com Google</button>
+</header>
+<div id="numeros"></div>
+<nav id="tipos"><button type="button" data-t="filme">Filmes</button><button type="button" data-t="serie">Séries</button></nav>
+<nav id="abas"></nav>
+<input id="busca" type="search" placeholder="Buscar título" aria-label="Buscar título">
+<p id="aviso" role="status"></p>
+<div id="grade"></div>
+<p><button id="mais" type="button" hidden>Mostrar mais</button></p>
+
+<details id="ajustes">
+  <summary>Ajustes</summary>
+  <label for="chave">Chave da API do TMDB (fica só neste navegador)</label>
+  <div class="linha"><input id="chave" type="password" autocomplete="off"><button id="salvarChave" type="button">Salvar</button></div>
+  <label for="importar">Importar marcações</label>
+  <input id="importar" type="file" accept=".json,application/json">
+  <button id="exportar" type="button">Exportar marcações</button>
+</details>
+
+<footer>
+  <details>
+    <summary>Créditos</summary>
+    <p>Dados e capas: <a href="https://www.themoviedb.org" target="_blank" rel="noopener">The Movie Database (TMDB)</a>.
+    This product uses the TMDB API but is not endorsed or certified by TMDB.
+    Capas pertencem aos seus respectivos donos. Uso pessoal, não comercial.</p>
+    <p>Login e sincronização: <a href="https://github.com/firebase/firebase-js-sdk" target="_blank" rel="noopener">Firebase JavaScript SDK</a> (licença Apache 2.0).</p>
+  </details>
+  <p>Desenvolvido por <a class="marca" href="https://jacobbv.github.io" target="_blank" rel="noopener">QYUDEV.</a></p>
+</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
