@@ -16,7 +16,7 @@
 <div id="numeros"></div>
 <nav id="tipos"><button type="button" data-t="filme">Filmes</button><button type="button" data-t="serie">Séries</button></nav>
 <nav id="abas"></nav>
-<input id="busca" type="search" placeholder="Buscar título" aria-label="Buscar título">
+<input id="busca" type="search" name="titulo" autocomplete="off" placeholder="Buscar título" aria-label="Buscar título">
 <p id="aviso" role="status"></p>
 <div id="grade"></div>
 <p><button id="mais" type="button" hidden>Mostrar mais</button></p>
@@ -24,7 +24,7 @@
 <details id="ajustes">
   <summary>Ajustes</summary>
   <label for="chave">Chave da API do TMDB (fica só neste navegador)</label>
-  <div class="linha"><input id="chave" type="password" autocomplete="off"><button id="salvarChave" type="button">Salvar</button></div>
+  <div class="linha"><input id="chave" type="text" name="tmdb-api" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="salvarChave" type="button">Salvar</button></div>
   <label for="importar">Importar marcações</label>
   <input id="importar" type="file" accept=".json,application/json">
   <button id="exportar" type="button">Exportar marcações</button>
