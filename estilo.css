@@ -31,7 +31,7 @@ article select{flex:1;min-width:0;padding:4px;font-size:13px}
 #mais{width:100%}
 #ajustes{border-top:1px solid var(--ln);margin-top:28px;padding-top:12px}
 #ajustes label{display:block;margin:12px 0 4px;color:var(--mu)}
-#chave{flex:1;min-width:0}
+#chave{flex:1;min-width:0;-webkit-text-security:disc}
 #exportar{display:block;margin-top:10px}
 footer{margin-top:28px;color:var(--mu);font-size:13px;text-align:center}
 footer .marca{font-weight:800;letter-spacing:.06em;text-decoration:none}

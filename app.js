@@ -118,7 +118,8 @@ $("mais").onclick = () => { qtd += 40; desenhar(); };
 
 $("salvarChave").onclick = async () => {
   const nova = $("chave").value.trim();
-  if (!nova) return avisar("Cole a chave no campo.");
+  // Só envia ao TMDB o que tem formato de chave ou token, nunca outro texto colado ou autopreenchido.
+  if (!/^([a-f0-9]{32}|eyJ[\w-]+\.[\w-]+\.[\w-]+)$/i.test(nova)) return avisar("Isso não parece uma chave do TMDB.");
   const antiga = chave();
   guardarChave(nova);
   try { await testar(); $("chave").value = ""; $("ajustes").open = false; avisar("Chave salva."); desenhar(); }
